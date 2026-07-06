@@ -29,7 +29,7 @@ export const getProducts = async(req, res)=>{
   // $lt = less then
   // $lte = less then or equal
 
-  const {company, name, price, featured, rating, sort, ...filters} = req.query;
+  const {company, name, price, featured, rating, sort, select, ...filters} = req.query;
   // basic filters 
   const queryObject = {}
 
@@ -67,6 +67,11 @@ export const getProducts = async(req, res)=>{
     result = result.sort(sortList)
   }else {
     result = result.sort("-createdAt");
+  }
+
+  if(select){
+    const selectList = select.split(",").join(" ")
+    result = result.select(selectList)
   }
   
   const products = await result
